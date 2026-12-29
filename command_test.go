@@ -118,9 +118,10 @@ func TestCommand(t *testing.T) {
 		}
 
 		got := stdout.String()
-		want := readFile(t, "coverdiff.out")
+		// Modern Go coverage instrumentation differs from the saved legacy profile.
+		want := readFile(t, "coverdiff-go-test.out")
 		if got != want {
-			t.Errorf("got len=%d, want len=%d", len(got), len(want))
+			t.Errorf("got:\n%s\nwant:\n%s", got, want)
 		}
 	})
 
